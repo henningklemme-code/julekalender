@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b33">
+    <title>Nissebandens julekalender</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="calendar.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Nissebandens julekalender</h1>
+        <p id="progress" class="progress" aria-live="polite">0/24 låger åbnet</p>
+      </header>
+
+      <section class="calendar" aria-label="Julekalender">
+        <div id="calendar-art" class="calendar-art">
+          <img
+            class="calendar-image"
+            src="nissebanden_bagrund.jpg"
+            alt="Nissebandens julekalender med 24 nummererede låger"
+          >
+          <div id="doors" class="doors"></div>
+          <div id="opened-marks" class="opened-marks" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    </main>
+
+    <dialog id="surprise-dialog" class="surprise-dialog" aria-labelledby="dialog-title">
+      <img class="popup-image" src="nissebanden_låge.jpg" alt="">
+      <div class="popup-shade"></div>
+      <div class="popup-content">
+        <h2 id="dialog-title">En overraskelse fra nisserne!</h2>
+        <p id="surprise-message"></p>
+        <button id="close-dialog" class="close-button" type="button">Luk</button>
+      </div>
+    </dialog>
+  </body>
+</html>

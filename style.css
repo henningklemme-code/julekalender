@@ -1,0 +1,229 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #101b33;
+  color: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgb(39 71 117 / 55%), transparent 62%),
+    #101b33;
+}
+
+.page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+.page-header {
+  display: flex;
+  width: min(100%, 54rem);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3vw, 1.8rem);
+  text-shadow: 0 2px 8px #000;
+}
+
+.progress {
+  flex: none;
+  margin: 0;
+  color: #ffe6a3;
+  font-weight: 700;
+}
+
+.calendar {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+  width: 100%;
+}
+
+.calendar-art {
+  position: relative;
+  width: min(100%, calc((100dvh - 8rem) * 0.748201));
+  aspect-ratio: 1664 / 2224;
+  container-type: inline-size;
+  overflow: hidden;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 45%);
+}
+
+.calendar-image,
+.doors,
+.opened-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calendar-image {
+  display: block;
+  object-fit: fill;
+}
+
+.doors,
+.opened-marks {
+  pointer-events: none;
+}
+
+.door {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  border-radius: 30%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.door:hover:not(:disabled) {
+  background: rgb(255 246 173 / 0%);
+  box-shadow: inset 0 0 0 0px rgb(255 239 158 / 0%);
+}
+
+.door:focus-visible {
+  outline: 3px solid #fff3a6;
+  outline-offset: -3px;
+  background: rgb(255 246 173 / 17%);
+}
+
+.door:disabled {
+  cursor: not-allowed;
+}
+
+.opened-mark {
+  position: absolute;
+  display: grid;
+  width: max(18px, 3.125cqw);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #208442;
+  color: #fff;
+  font-size: max(12px, 2cqw);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 2px #164c2b;
+}
+
+.notice {
+  width: min(100%, 54rem);
+  margin: 0.75rem 0 0;
+  color: #ffe6a3;
+  text-align: center;
+}
+
+.notice.error {
+  color: #ffd2d2;
+}
+
+.surprise-dialog {
+  position: relative;
+  width: min(92vw, 37rem);
+  min-height: 16rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 1rem;
+  background: #18243a;
+  color: #fff;
+  box-shadow: 0 1rem 4rem rgb(0 0 0 / 65%);
+}
+
+.surprise-dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(3px);
+}
+
+.popup-image,
+.popup-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.popup-image {
+  object-fit: cover;
+}
+
+.popup-shade {
+  background: linear-gradient(90deg, rgb(5 10 18 / 88%), rgb(5 10 18 / 62%));
+}
+
+.popup-content {
+  position: relative;
+  display: flex;
+  min-height: 16rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  text-shadow: 0 2px 5px #000;
+}
+
+.popup-content h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.popup-content p {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.close-button {
+  min-width: 6rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #f5c451;
+  color: #231900;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-shadow: none;
+}
+
+.close-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 0.6rem;
+  }
+
+  .page-header {
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .calendar-art {
+    width: min(100%, calc((100dvh - 6.5rem) * 0.748201));
+  }
+}
